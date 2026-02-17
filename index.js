@@ -1,0 +1,39 @@
+const express = require('express');
+const app = express();
+
+app.use(express.static('public/'));
+
+var url = require('url');
+
+app.get('/', (req, res) => {
+    res.render('home.ejs')
+})
+
+app.get('/signup',(req,res)=>{
+    res.render('signup.ejs')
+})
+
+app.get('/saveform',(req,res)=>{
+    var urldata=url.parse(req.url,true)
+    res.send(urldata.query)
+    res.send("Form Is Successfully Submitted...")
+    
+    console.log(urldata.query)
+    
+    const obj={data:urldata.query}
+
+    res.render('dashboard.ejs',obj)
+})
+
+//fallback routing
+
+app.use((req,res)=>{
+    res.send("<h1>404 Page Not Found</h1>")
+})
+
+
+PORT = 3000;
+HOST = '127.0.0.1';
+app.listen(PORT, HOST, () => {
+    console.log(`Server is running on http://${HOST}:${PORT}`);
+});
